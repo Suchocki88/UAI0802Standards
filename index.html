@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8.2 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 8.2: The Next Ten Years</div>
+            <div class="lesson-info">Chapter 8: Looking Forward | Discussion Day | Near-Future Speculation</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> This lesson grounds speculation about AI's future in concrete, human terms through "Maya's story"—a day in the life of someone the students' age in 2035. Key concepts include the Invisibility Paradox (AI becomes more invisible as it becomes more capable, following the pattern of electricity), the Normalization Curve (Novelty → Adoption → Invisibility → Dependency), computer-use agents that dissolve expertise barriers, AI companions like "Archie" that occupy ambiguous space between infrastructure and relationship, and selective computing as a response to capability expansion. Through three-level discussions (Foundation, Exploration, Deep Dive), students analyze Maya's story, consider uncertainties about technological change, and develop realistic expectations about how the future actually tends to feel—"strangely normal."
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts, technology applications, and social studies standards through speculative analysis, collaborative discussion, and critical thinking about technological change.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.1</div>
+                        <div class="standard-description">Engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions require meaningful discourse about technological futures. Discussion ground rules emphasize respectful engagement: critique ideas not people, separate likely from hoped/feared, use "I think...because..." before challenging.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TECH.126.12.c.5</div>
+                        <div class="standard-description">Analyze the impact of technology on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students analyze technology's societal impact through Maya's story: healthcare improvements with uneven access, income inequality widening, work hours shifting, AI companions occupying ambiguous social roles.</div>
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.113.41.c.26</div>
+                        <div class="standard-description">Analyze information by identifying cause-and-effect relationships, comparing, and making predictions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students analyze cause-effect relationships in technological change (Invisibility Paradox, Normalization Curve) and make grounded predictions by extending current trajectories into Maya's 2035 scenario.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and history-social science standards through analytical discussion and critical thinking about change over time.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions (Foundation, Exploration, Deep Dive) require effective collaboration on speculative topics, building from grounded observation to careful engagement with uncertainty.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Discussion questions probe reasoning: "What makes this kind of AI relationship different from human relationships? Is Maya's distinction meaningful or self-deceptive?" Students probe evidence by connecting Maya's story to current trajectories.</div>
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.1</div>
+                        <div class="standard-description">Students analyze the significant events, policies, and people of the past and understand their impact on society today and in the future.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> The Invisibility Paradox uses historical analogy (electricity's path from novelty to infrastructure) to understand technological change patterns. Students analyze how current AI developments might impact society in 2035.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through speculative analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students present analysis during discussions, using Maya's story as evidence. Synthesis requires presenting conclusions about likely changes, contested areas, and personal positioning toward technological change.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.R.2.1</div>
+                        <div class="standard-description">Evaluate the structure and purpose of an argument and the quality of evidence presented.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students evaluate the structure of Maya's story as grounded speculation—not predictions but plausible possibilities. The Uncertainties section models evaluating what we know vs. don't know.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.A.7.17</div>
+                        <div class="standard-description">Examine key events and people in Florida history that have influenced contemporary politics and society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> By analogy, students examine how current technological events and developments might influence future society, using the pattern of past technological change (electricity, smartphones) as analytical framework.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through analytical discussion and speculative thinking.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions engage students with increasingly complex speculation. Discussion ground rules structure productive collaboration on topics that could easily become unfocused or anxiety-driven.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Synthesis requires presenting findings about expectations, convergence, and contested areas. The Normalization Curve activity requires presenting analysis of where different AI tools fall on the curve with logical justification.</div>
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.A.6</div>
+                        <div class="standard-description">Make well-reasoned inferences based on evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story requires students to evaluate which inferences about 2035 are well-reasoned based on current evidence. Discussion questions ask students to ground speculation in observable trajectories.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses speaking and listening standards and science/technology standards through collaborative discussion and analysis of technological change.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions require effective participation on increasingly complex topics. The instruction to "choose at least one prompt you disagree with or feel uncertain about" pushes students beyond comfortable positions.</div>
+                    </div>
+                    
+                    <h3>Science, Technology, and Society</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.4.12.E</div>
+                        <div class="standard-description">Assess the impacts of emerging technologies on individuals, society, and the environment.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story assesses AI's emerging impacts: on individuals (work, health, relationships), society (inequality, employment patterns), and environment (cleaner air, climate trajectories). Students assess these impacts through structured discussion.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social science standards through analytical discussion and critical thinking about change.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.SL.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students engage in three levels of collaborative discussion, from grounded observation to careful engagement with uncertainty. Discussion norms structure productive discourse on speculative topics.</div>
+                    </div>
+                    
+                    <h3>Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.H.1.9-12</div>
+                        <div class="standard-description">Evaluate how historical developments were shaped by time and place as well as broader historical contexts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students evaluate how technological developments (electricity, smartphones, AI) are shaped by broader contexts. The Invisibility Paradox applies historical patterns to understand present and future developments.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through speculative discussion and analysis of technological change patterns.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions engage students in collaborative exploration of technological futures, from grounded observation (Level 1) through moderate speculation (Level 2) to careful engagement with uncertainty (Level 3).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Synthesis and Normalization Curve activities require presenting findings with supporting evidence from Maya's story and current AI tools.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through analytical discussion and critical thinking about technological change.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Tiered discussions require effective collaboration on topics ranging from grounded observation to philosophical reflection. Students engage with diverse perspectives on technological futures.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG22</div>
+                        <div class="standard-description">Demonstrate knowledge of the causes and effects of change in society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> The Invisibility Paradox and Normalization Curve analyze causes of technological change. Maya's story illustrates effects: work patterns, healthcare access, social relationships, inequality.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through speculative analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions structure collaborative exploration of technological futures, with discussion norms ensuring productive discourse on potentially anxiety-provoking topics.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.C&G.5.1</div>
+                        <div class="standard-description">Analyze how individuals and groups make economic choices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story illustrates economic choices: job selection balancing hours vs. surveillance, subscription to AI companion, supporting quality journalism. The selective computing section addresses choosing tools that do less by design.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through analytical discussion and critical thinking about change.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students engage in structured collaborative discussions at three levels of complexity, building from concrete observation to speculative analysis to philosophical reflection.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P1.5</div>
+                        <div class="standard-description">Construct and present arguments using appropriate evidence and reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students construct arguments about likely technological changes using Maya's story as evidence. The Normalization Curve activity requires presenting arguments about where AI tools fall on the curve with appropriate reasoning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English and history/social science standards through speculative analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">The student will make planned oral presentations independently and in small groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Small group discussions and synthesis presentations require planned oral contributions on technological futures, grounded in Maya's story and current trajectories.</div>
+                    </div>
+                    
+                    <h3>History and Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">VUS.14</div>
+                        <div class="standard-description">The student will apply social science skills to understand economic, social, cultural, and political transformations in the United States.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story illustrates potential transformations: economic (work patterns, inequality), social (AI relationships, healthcare access), cultural (selective computing, paper books), and political (ongoing debates about work hours, UBI).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through speculative discussion and critical analysis.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions structure collaborative exploration from grounded observation to careful engagement with uncertainty. Discussion norms ensure productive discourse.</div>
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS3.9-12</div>
+                        <div class="standard-description">Deliberate public issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students deliberate public issues embedded in Maya's story: healthcare access, income inequality, AI monitoring in workplaces, UBI debates. The Uncertainties section models honest acknowledgment of what we don't know about these issues.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 addresses English language arts and social studies standards through speculative analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students participate in tiered discussions ranging from grounded observation to philosophical reflection on technological change, with structured norms for productive collaboration.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">USH.5.1</div>
+                        <div class="standard-description">Analyze the impact of changing technology on the economic and social systems of the nation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story directly analyzes technological impact on economic systems (work patterns, expertise barriers, inequality) and social systems (AI companions, healthcare access, community connections).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 strongly aligns with speaking and listening standards for collaborative discussion, particularly standards addressing complex topics requiring sustained dialogue.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions (one-on-one, in groups, and teacher-led) with diverse partners on grades 11-12 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Three-level discussions (Foundation, Exploration, Deep Dive) require effective collaboration at increasing complexity. Students build on Maya's story and others' interpretations while expressing their own analysis of technological futures.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read and researched material under study.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students engage with substantial content before discussions: Maya's story, the Invisibility Paradox, the Uncertainties framework. Preparation enables informed speculation rather than unfounded anxiety or optimism.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence; ensure a hearing for a full range of positions on a topic or issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Discussion questions probe reasoning: "Is Maya's distinction—'useful and company' versus 'real'—meaningful or self-deceptive?" The instruction to "choose at least one prompt you disagree with or feel uncertain about" ensures diverse positions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Synthesis questions explicitly ask students to synthesize: "Where did the group converge? Which areas remained uncertain or contested?" The Uncertainties section models holding multiple possibilities simultaneously.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Field journal prompts require presenting findings about expected changes, personal positioning toward technology, and skills worth developing. The Normalization Curve activity requires presenting analysis with justification.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 strongly aligns with ISTE standards for digital citizenship, empowered learning, and computational thinking applied to understanding technology's role in society.
+                    </div>
+                    
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.a</div>
+                        <div class="standard-description">Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them, and reflect on the learning process itself to improve learning outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Field journal prompts ask students to articulate personal positioning toward technological change and identify skills worth developing. The selective computing section invites reflection on choosing tools strategically.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.d</div>
+                        <div class="standard-description">Students understand the fundamental concepts of technology operations, demonstrate the ability to choose, use and troubleshoot current technologies and are able to transfer their knowledge to explore emerging technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> The Normalization Curve framework teaches students to analyze where technologies are in their development arc. Understanding this pattern helps students transfer knowledge to emerging technologies as they develop.</div>
+                    </div>
+                    
+                    <h3>2. Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.a</div>
+                        <div class="standard-description">Students cultivate and manage their digital identity and reputation and are aware of the permanence of their actions in the digital world.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> The Archie discussion raises questions about digital identity—what it means that an AI "knows her better than most people do," what data to share or withhold. Students consider managing their relationship with AI systems.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology, including social interactions online or when using networked devices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story illustrates ethical choices about AI use: opting out of workplace monitoring, choosing paper books, maintaining human relationships alongside AI companionship. Students discuss these choices.</div>
+                    </div>
+                    
+                    <h3>5. Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.5.d</div>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps to create and test automated solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's morning illustrates automation in daily life (alarm, coffee maker, calendar). Students analyze how automation becomes invisible infrastructure and consider where in the Normalization Curve different automated systems fall.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 aligns with CSTA standards addressing impacts of computing on society and individuals' relationship with technology.
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story directly evaluates computing impacts: personal (AI companion, health monitoring), ethical (workplace surveillance, data privacy), social (relationships, inequality), economic (work patterns, expertise barriers), and cultural (selective computing, paper books).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story illustrates equity deficits: her friend couldn't afford screening, income inequality widened, access remains uneven. Discussion questions ask students to analyze why these deficits persist and what would change them.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> The Uncertainties section models evaluating both beneficial and harmful possibilities. Discussion questions ask students to identify improvements and tradeoffs, analyze what we gain and lose as AI becomes infrastructure.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-27</div>
+                        <div class="standard-description">Predict how computational innovations that have transformed the world may impact diverse populations differently.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story shows differential impacts: she has good insurance, her friend didn't. Income inequality widened. Access to AI benefits remains unevenly distributed. Students predict which populations benefit or struggle with ongoing change.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.2 aligns with C3 Framework standards for developing questions, evaluating sources, communicating conclusions, and taking informed action in relation to technological change.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> The lesson's central questions—how technological change feels, what becomes valuable, how to position oneself—reflect enduring issues about human adaptation to technology, dating from industrialization through digital revolution.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Students learn to use multiple sources for speculation: historical analogy (electricity, smartphones), current trajectories, expert uncertainty frameworks. The Uncertainties section models appropriate epistemic humility about future-oriented claims.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.1.9-12</div>
+                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Maya's story illustrates incentive-driven choices: companies choosing whether to adopt AI monitoring, her choice of longer hours without surveillance, subscription models creating wealth concentration. Discussion analyzes who benefits and who bears costs.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.His.14.9-12</div>
+                        <div class="standard-description">Analyze multiple and complex causes and effects of events in the past.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> The Invisibility Paradox analyzes historical cause-effect patterns (novelty → adoption → invisibility → dependency) and applies them to understanding current and future technological change.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.2.9-12</div>
+                        <div class="standard-description">Construct explanations using sound reasoning, correct sequence, examples, and details with relevant information and data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Reflection questions require constructing explanations about the Invisibility Paradox, dissolving expertise barriers, and "strangely normal" insight—using examples from Maya's story and reasoning about technological patterns.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems by engaging in self-reflection, strategy identification, and complex causal reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.2 Alignment:</strong> Field journal asks students to assess their personal positioning toward technological change. The selective computing section presents options for individual action. Discussion questions address collective challenges like inequality and access.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
